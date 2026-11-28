@@ -43,6 +43,7 @@
               {{ loki_container_network }}
           register: loki_network_deletion_result
           changed_when: loki_container_network in loki_network_deletion_result.stdout
+          failed_when: loki_network_deletion_result.rc != 0 and 'not found' not in loki_network_deletion_result.stderr
 
     - name: Ensure Loki path does not exist
       ansible.builtin.file:
