@@ -88,6 +88,9 @@
     mode: "0644"
   register: loki_systemd_service_result
 
+- name: Determine whether Loki container is stale
+  ansible.builtin.include_tasks: "{{ role_path }}/tasks/util/determine_container_staleness.yml"
+
 - name: Determine whether Loki needs a restart
   ansible.builtin.set_fact:
     loki_restart_necessary: >-
@@ -99,4 +102,5 @@
         or loki_network_creation_result_ansible_module.changed | default(false)
         or loki_network_creation_result_command.changed | default(false)
         or loki_systemd_service_result.changed | default(false)
+        or loki_container_stale | bool
       }}
