@@ -33,7 +33,7 @@
           community.docker.docker_network:
             name: "{{ loki_container_network }}"
             state: absent
-          register: loki_network_deletion_result
+          register: loki_network_deletion_result_ansible_module
 
         - name: Ensure Loki container network does not exist via ansible.builtin.command
           when: devture_systemd_docker_base_container_network_creation_method == 'command'
@@ -41,9 +41,9 @@
             cmd: >-
               {{ devture_systemd_docker_base_host_command_docker }} network rm
               {{ loki_container_network }}
-          register: loki_network_deletion_result
-          changed_when: loki_container_network in loki_network_deletion_result.stdout
-          failed_when: loki_network_deletion_result.rc != 0 and 'not found' not in loki_network_deletion_result.stderr
+          register: loki_network_deletion_result_command
+          changed_when: loki_container_network in loki_network_deletion_result_command.stdout
+          failed_when: loki_network_deletion_result_command.rc != 0 and 'not found' not in loki_network_deletion_result_command.stderr
 
     - name: Ensure Loki path does not exist
       ansible.builtin.file:
