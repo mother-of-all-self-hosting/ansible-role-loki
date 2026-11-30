@@ -59,6 +59,7 @@
       loop:
         - "{{ loki_base_path }}/env"
         - "{{ loki_base_path }}/labels"
+        - "{{ loki_config_path }}/local-config.yaml"
         - "{{ devture_systemd_docker_base_systemd_path }}/{{ loki_identifier }}.service"
 
 - name: Determine whether Loki container is stale
