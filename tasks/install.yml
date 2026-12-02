@@ -24,8 +24,8 @@
     owner: "{{ loki_uid }}"
     group: "{{ loki_gid }}"
   with_items:
-    - labels
     - env
+    - labels
   register: loki_support_files_result
 
 - name: Ensure Loki configuration file installed
