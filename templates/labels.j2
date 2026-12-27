@@ -22,6 +22,20 @@ traefik.http.middlewares.{{ loki_identifier }}-basic-auth.basicauth.users={{ lok
 traefik.http.middlewares.{{ loki_identifier }}-strip-prefix.stripprefix.prefixes={{ loki_path_prefix }}
 {% set middlewares = middlewares + [loki_identifier + '-strip-prefix@docker'] %}
 
+{% if loki_container_labels_traefik_additional_request_headers.keys() | length > 0 %}
+{% for name, value in loki_container_labels_traefik_additional_request_headers.items() %}
+traefik.http.middlewares.{{ loki_identifier }}-add-request-headers.headers.customrequestheaders.{{ name }}={{ value }}
+{% endfor %}
+{% set middlewares = middlewares + [loki_identifier + '-add-request-headers'] %}
+{% endif %}
+
+{% if loki_container_labels_traefik_additional_response_headers.keys() | length > 0 %}
+{% for name, value in loki_container_labels_traefik_additional_response_headers.items() %}
+traefik.http.middlewares.{{ loki_identifier }}-add-response-headers.headers.customresponseheaders.{{ name }}={{ value }}
+{% endfor %}
+{% set middlewares = middlewares + [loki_identifier + '-add-response-headers'] %}
+{% endif %}
+
 traefik.http.routers.{{ loki_identifier }}.rule={{ loki_container_labels_traefik_rule }}
 
 {% if middlewares | length > 0 %}
